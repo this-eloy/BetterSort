@@ -6,6 +6,13 @@ O projeto combina um **backend em C** (servidor HTTP próprio com sockets e medi
 
 ---
 
+## Capturas de Tela
+
+| Tela Principal | Resultados Detalhados e Complexidade |
+| <img src="tela-principal.png" alt="Tela Principal" width="100%"> | <img src="detalhes.png" alt="Resultados Detalhados" width="100%"> |
+
+---
+
 ## Funcionalidades e Métricas
 
 - **Algoritmos implementados:**
