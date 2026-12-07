@@ -1,4 +1,4 @@
-# BetterSort — Comparador de Algoritmos de Ordenação
+# BetterSort | Comparador de Algoritmos de Ordenação
 
 Aplicação web desenvolvida para a disciplina de **ARQORIN** (Instituto Federal de São Paulo — Câmpus Araraquara) com o objetivo de comparar experimentalmente o desempenho de diferentes algoritmos de ordenação e confrontar as medições reais com suas ordens de complexidade assintótica.
 
@@ -70,7 +70,7 @@ O projeto combina um **backend em C** (servidor HTTP próprio com sockets e medi
 
 2. **Compile o servidor com o GCC (MinGW) linkando a biblioteca Winsock (`-lws2_32`):**
    ```bash
-   gcc -O2 servidor.c ordenacao.c -o servidor
+   gcc -O2 servidor.c ordenacao.c -o servidor.exe -lws2_32
    ```
 
 3. **Inicie o servidor local:**
