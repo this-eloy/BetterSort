@@ -35,7 +35,7 @@ if (typeof Chart !== 'undefined') {
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        plugins: { legend: { labels: { color: '#e6e8ee' } } },
+        plugins: { legend: { labels: { color: '#000000' } } },
         scales: {
           x: { ticks: { color: '#949ba8' }, grid: { color: '#2a2f3d' } },
           y: {
