@@ -1,45 +1,30 @@
+#define _POSIX_C_SOURCE 200809L
 #include "ordenacao.h"
+#include <arpa/inet.h>
+#include <netinet/in.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <time.h>
-
-#ifdef _WIN32
-#include <winsock2.h>
-#include <ws2tcpip.h>
-typedef SOCKET Socket;
-#define fechar_socket closesocket
-#define ler_socket(socket, buffer, tamanho) recv(socket, buffer, (int)(tamanho), 0)
-#define enviar_socket(socket, buffer, tamanho) send(socket, buffer, (int)(tamanho), 0)
-#else
-#include <arpa/inet.h>
-#include <netinet/in.h>
 #include <sys/socket.h>
+#include <time.h>
 #include <unistd.h>
-typedef int Socket;
-#define INVALID_SOCKET (-1)
-#define SOCKET_ERROR (-1)
-#define fechar_socket close
-#define ler_socket(socket, buffer, tamanho) read(socket, buffer, tamanho)
-#define enviar_socket(socket, buffer, tamanho) write(socket, buffer, tamanho)
-#endif
 
 #define PORTA 8080
 #define BUFFER_TAM 65536
 
-static void escrever_tudo(Socket fd, const void *buf, size_t len);
+static void escrever_tudo(int fd, const void *buf, size_t len);
 static double agora_ms(void);
 static void gerar_vetor(int *vetor, size_t n, const char *tipo, unsigned int seed);
 static int comparar_double(const void *a, const void *b);
 static Algoritmo parse_algoritmo(const char *nome);
-static void enviar_arquivo(Socket cliente_fd, const char *caminho, const char *content_type);
-static void processar_api(Socket cliente_fd, const char *query);
+static void enviar_arquivo(int cliente_fd, const char *caminho, const char *content_type);
+static void processar_api(int cliente_fd, const char *query);
 
-static void escrever_tudo(Socket fd, const void *buf, size_t len) {
+static void escrever_tudo(int fd, const void *buf, size_t len) {
     const char *ptr = (const char *)buf;
     size_t total = 0;
     while (total < len) {
-        int escritos = enviar_socket(fd, ptr + total, len - total);
+        ssize_t escritos = write(fd, ptr + total, len - total);
         if (escritos <= 0) {
             break;
         }
@@ -48,13 +33,9 @@ static void escrever_tudo(Socket fd, const void *buf, size_t len) {
 }
 
 static double agora_ms(void) {
-#ifdef _WIN32
-    return (double)clock() * 1000.0 / CLOCKS_PER_SEC;
-#else
     struct timespec ts;
     clock_gettime(CLOCK_MONOTONIC, &ts);
     return (double)ts.tv_sec * 1000.0 + (double)ts.tv_nsec / 1000000.0;
-#endif
 }
 
 static void gerar_vetor(int *vetor, size_t n, const char *tipo, unsigned int seed) {
@@ -107,7 +88,7 @@ static Algoritmo parse_algoritmo(const char *nome) {
     return MERGE_SORT;
 }
 
-static void enviar_arquivo(Socket cliente_fd, const char *caminho, const char *content_type) {
+static void enviar_arquivo(int cliente_fd, const char *caminho, const char *content_type) {
     FILE *f = fopen(caminho, "rb");
     char cabecalho[512];
     char bloco[4096];
@@ -135,7 +116,7 @@ static void enviar_arquivo(Socket cliente_fd, const char *caminho, const char *c
     fclose(f);
 }
 
-static void processar_api(Socket cliente_fd, const char *query) {
+static void processar_api(int cliente_fd, const char *query) {
     char algo_str[32] = "bubble";
     char tipo_str[32] = "random";
     size_t n = 1000;
@@ -206,56 +187,33 @@ static void processar_api(Socket cliente_fd, const char *query) {
 }
 
 int main(void) {
-    Socket server_fd, cliente_fd;
+    int server_fd, cliente_fd;
     struct sockaddr_in endereco;
     int opt = 1;
     char buffer[BUFFER_TAM];
 
-#ifdef _WIN32
-    WSADATA winsock;
-    if (WSAStartup(MAKEWORD(2, 2), &winsock) != 0) {
-        fprintf(stderr, "Erro ao inicializar Winsock\n");
-        return 1;
-    }
-#endif
-
     server_fd = socket(AF_INET, SOCK_STREAM, 0);
-    if (server_fd == INVALID_SOCKET) {
-        perror("Erro ao criar socket");
-        return 1;
-    }
-#ifdef _WIN32
-    setsockopt(server_fd, SOL_SOCKET, SO_REUSEADDR, (const char *)&opt, sizeof(opt));
-#else
     setsockopt(server_fd, SOL_SOCKET, SO_REUSEADDR, &opt, sizeof(opt));
-#endif
 
     endereco.sin_family = AF_INET;
     endereco.sin_addr.s_addr = INADDR_ANY;
     endereco.sin_port = htons(PORTA);
 
-    if (bind(server_fd, (struct sockaddr *)&endereco, sizeof(endereco)) == SOCKET_ERROR) {
+    if (bind(server_fd, (struct sockaddr *)&endereco, sizeof(endereco)) < 0) {
         perror("Erro no bind");
-#ifdef _WIN32
-        fechar_socket(server_fd);
-        WSACleanup();
-#endif
         return 1;
     }
 
-    if (listen(server_fd, 10) == SOCKET_ERROR) {
-        perror("Erro no listen");
-        return 1;
-    }
+    listen(server_fd, 10);
     printf("Servidor rodando em http://localhost:%d\n", PORTA);
 
     while (1) {
         cliente_fd = accept(server_fd, NULL, NULL);
-        if (cliente_fd == INVALID_SOCKET) {
+        if (cliente_fd < 0) {
             continue;
         }
 
-        int lidos = ler_socket(cliente_fd, buffer, sizeof(buffer) - 1);
+        ssize_t lidos = read(cliente_fd, buffer, sizeof(buffer) - 1);
         if (lidos > 0) {
             buffer[lidos] = '\0';
             if (strncmp(buffer, "GET /api/ordenar?", 17) == 0) {
@@ -269,7 +227,7 @@ int main(void) {
             }
         }
 
-        fechar_socket(cliente_fd);
+        close(cliente_fd);
     }
 
     return 0;

@@ -1,0 +1,15 @@
+servidor
+*.exe
+*.out
+
+*.o
+*.obj
+*.a
+*.so
+*.dll
+
+.vscode/
+*.swp
+*~
+.DS_Store
+Thumbs.db
