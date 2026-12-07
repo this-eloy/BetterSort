@@ -54,6 +54,39 @@ void insertion_sort(Ordenacao *dados, int tamanho) {
     }
 }
 
+void insertion_binario_sort(Ordenacao *dados, int tamanho) {
+
+    int i, j, chave, esq, dir, meio;
+
+    for (i = 1; i < tamanho; i++){
+        chave = dados->vetor[i];
+        esq = 0;
+        dir = i;
+
+        while (esq < dir){
+            meio = esq + (dir - esq) / 2;
+            dados->metricas.comparacoes++;
+
+            if (dados->vetor[meio] > chave){
+                dir = meio;
+            } else {
+                esq = meio + 1;
+            }
+        }
+        
+        if (esq != 1){
+            for (j = i; i < esq; j--){
+                dados->vetor[j] = dados->vetor[j - 1];
+                dados->metricas.movimentacoes++;
+            }
+
+            dados->vetor[esq] = chave;
+            dados->metricas.movimentacoes++;
+        }
+    }
+}
+
+
 void selection_sort(Ordenacao *dados, int tamanho) {
     int i, j, min_idx;
     for (i = 0; i < tamanho - 1; i++) {
@@ -166,6 +199,48 @@ void quick_sort(Ordenacao *dados, int tamanho) {
     }
 }
 
+// gerador aleatorio (pivo aleatorio)
+
+static uint32_t estado_aleatorio = 2463534242u;
+
+static uint32_t proximo_aleatorio(void) {
+    estado_aleatorio ^= estado_aleatorio << 13;
+    estado_aleatorio ^= estado_aleatorio << 17;
+    estado_aleatorio ^= estado_aleatorio << 5;
+    return estado_aleatorio;
+}
+
+static int particionar_aleatorio(Ordenacao *dados, int inicio, int fim){
+
+    int tam = fim - inicio + 1;
+    int idx = inicio + (int)(proximo_aleatorio() % (uint32_t)tam);
+    
+    if(idx != fim){
+        trocar(&dados->vetor[idx], &dados->vetor[fim], &dados->metricas);
+    }
+    return particionar_lomuto(dados, inicio, fim);
+}
+
+static void quick_aleatorio_recursivo(Ordenacao *dados, int inicio, int fim){
+    if (inicio < fim){
+        int p = particionar_aleatorio(dados, inicio, fim);
+        quick_aleatorio_recursivo(dados, inicio, p - 1);
+        quick_aleatorio_recursivo(dados, p + 1, fim);
+    }
+    
+}
+
+void quick_aleatorio_sort(Ordenacao *dados, int tamanho){
+
+    estado_aleatorio = 2463534242u;
+
+    if (tamanho > 1){
+        quick_aleatorio_recursivo(dados, 0, tamanho - 1);
+    }
+    
+}
+
+
 static void intercalar(Ordenacao *dados, int *aux, int inicio, int meio, int fim) {
     int k, i, j;
     for (k = inicio; k <= fim; k++) {
@@ -226,6 +301,9 @@ void ordenar_vetor(Ordenacao *dados, Algoritmo algoritmo) {
         case INSERTION_SORT:
             insertion_sort(dados, (int)dados->tamanho);
             break;
+        case INSERTION_BINARIO_SORT:
+                insertion_binario_sort(dados, (int)dados->tamanho);
+            break;
         case SELECTION_SORT:
             selection_sort(dados, (int)dados->tamanho);
             break;
@@ -237,6 +315,9 @@ void ordenar_vetor(Ordenacao *dados, Algoritmo algoritmo) {
             break;
         case QUICK_SORT:
             quick_sort(dados, (int)dados->tamanho);
+            break;
+        case QUICK_ALEATORIO_SORT:
+            quick_aleatorio_sort(dados, (int)dados->tamanho);
             break;
         case MERGE_SORT:
             merge_sort(dados, (int)dados->tamanho);

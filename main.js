@@ -1,10 +1,12 @@
 const ALGORITMOS = {
   bubble: { nome: 'Bubble Sort', cor: '#ef4444' },
   insertion: { nome: 'Insertion Sort', cor: '#f97316' },
+  insertionbin: { nome: 'Insertion Sort (busca binária)', cor: '#ec4899' },
   selection: { nome: 'Selection Sort', cor: '#eab308' },
   shell: { nome: 'Shell Sort', cor: '#10b981' },
   heap: { nome: 'Heap Sort', cor: '#06b6d4' },
   quick: { nome: 'Quick Sort', cor: '#3b82f6' },
+  quickrand: { nome: 'Quick Sort (pivô aleatório)', cor: '#84cc16' },
   merge: { nome: 'Merge Sort', cor: '#a855f7' }
 };
 
