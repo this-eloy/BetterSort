@@ -100,10 +100,12 @@ static int comparar_double(const void *a, const void *b) {
 static Algoritmo parse_algoritmo(const char *nome) {
     if (strcmp(nome, "bubble") == 0) return BUBBLE_SORT;
     if (strcmp(nome, "insertion") == 0) return INSERTION_SORT;
+    if (strcmp(nome, "insertionbin") == 0) return INSERTION_BINARIO_SORT;
     if (strcmp(nome, "selection") == 0) return SELECTION_SORT;
     if (strcmp(nome, "shell") == 0) return SHELL_SORT;
     if (strcmp(nome, "heap") == 0) return HEAP_SORT;
     if (strcmp(nome, "quick") == 0) return QUICK_SORT;
+    if (strcmp(nome, "quickrand") == 0) return QUICK_ALEATORIO_SORT;
     return MERGE_SORT;
 }
 
@@ -154,7 +156,7 @@ static void processar_api(Socket cliente_fd, const char *query) {
     if (p_seed) sscanf(p_seed + 5, "%u", &seed);
 
     Algoritmo algo = parse_algoritmo(algo_str);
-    int quadratico = (algo == BUBBLE_SORT || algo == INSERTION_SORT || algo == SELECTION_SORT);
+    int quadratico = (algo == BUBBLE_SORT || algo == INSERTION_SORT || algo == INSERTION_BINARIO_SORT || algo == SELECTION_SORT);
 
     if (quadratico && n > 16000) {
         snprintf(resposta, sizeof(resposta),
