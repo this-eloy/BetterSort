@@ -105,7 +105,7 @@ static void enviar_arquivo(int cliente_fd, const char *caminho, const char *cont
     fseek(f, 0, SEEK_SET);
 
     snprintf(cabecalho, sizeof(cabecalho),
-             "HTTP/1.1 200 OK\r\nContent-Type: %s; charset=utf-8\r\nContent-Length: %ld\r\nConnection: close\r\n\r\n",
+             "HTTP/1.1 200 OK\r\nContent-Type: %s\r\nContent-Length: %ld\r\nConnection: close\r\n\r\n",
              content_type, tamanho);
     escrever_tudo(cliente_fd, cabecalho, strlen(cabecalho));
 
@@ -219,11 +219,15 @@ int main(void) {
             if (strncmp(buffer, "GET /api/ordenar?", 17) == 0) {
                 processar_api(cliente_fd, buffer + 17);
             } else if (strncmp(buffer, "GET /style.css", 14) == 0) {
-                enviar_arquivo(cliente_fd, "style.css", "text/css");
+                enviar_arquivo(cliente_fd, "style.css", "text/css; charset=utf-8");
             } else if (strncmp(buffer, "GET /main.js", 12) == 0) {
-                enviar_arquivo(cliente_fd, "main.js", "application/javascript");
+                enviar_arquivo(cliente_fd, "main.js", "application/javascript; charset=utf-8");
+            } else if (strncmp(buffer, "GET /logo.png", 13) == 0) {
+                enviar_arquivo(cliente_fd, "logo.png", "image/png");
+            } else if (strncmp(buffer, "GET /favicon.png", 16) == 0) {
+                enviar_arquivo(cliente_fd, "favicon.png", "image/png");
             } else {
-                enviar_arquivo(cliente_fd, "index.html", "text/html");
+                enviar_arquivo(cliente_fd, "index.html", "text/html; charset=utf-8");
             }
         }
 
