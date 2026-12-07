@@ -36,6 +36,10 @@
                   <span title="Complexidade de tempo: O(n) no melhor caso; O(n²) no caso médio e no pior caso.">Insertion</span>
                 </label>
                 <label class="chip">
+                  <input name="algorithm" type="checkbox" value="insertionbin" checked />
+                  <span title="Complexidade de tempo: O(n) no melhor caso; O(n²) no caso médio e no pior caso (reduz comparações para O(n log n), mas mantém O(n²) movimentações).">Insertion (busca binária)</span>
+                </label>
+                <label class="chip">
                   <input name="algorithm" type="checkbox" value="selection" checked />
                   <span title="Complexidade de tempo: O(n²) no melhor caso, no caso médio e no pior caso.">Selection</span>
                 </label>
@@ -50,6 +54,10 @@
                 <label class="chip">
                   <input name="algorithm" type="checkbox" value="quick" checked />
                   <span title="Complexidade de tempo: O(n log n) no melhor caso e no caso médio; O(n²) no pior caso.">Quick</span>
+                </label>
+                <label class="chip">
+                  <input name="algorithm" type="checkbox" value="quickrand" checked />
+                  <span title="Complexidade de tempo: O(n log n) no melhor caso e no caso médio; O(n²) no pior caso (evita degradação em vetores já ordenados).">Quick (pivô aleatório)</span>
                 </label>
                 <label class="chip">
                   <input name="algorithm" type="checkbox" value="merge" checked />
