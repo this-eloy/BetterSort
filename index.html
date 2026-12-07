@@ -29,41 +29,60 @@
               <div class="chips">
                 <label class="chip">
                   <input name="algorithm" type="checkbox" value="bubble" checked />
-                  <span title="Complexidade de tempo: O(n) no melhor caso; O(n²) no caso médio e no pior caso.">Bubble</span>
+                  <span title="Melhor: O(n) | Médio: O(n²) | Pior: O(n²)">
+                    Bubble <small style="opacity: 0.65; font-weight: 500;">O(n²)</small>
+                  </span>
                 </label>
                 <label class="chip">
                   <input name="algorithm" type="checkbox" value="insertion" checked />
-                  <span title="Complexidade de tempo: O(n) no melhor caso; O(n²) no caso médio e no pior caso.">Insertion</span>
+                  <span title="Melhor: O(n) | Médio: O(n²) | Pior: O(n²)">
+                    Insertion <small style="opacity: 0.65; font-weight: 500;">O(n²)</small>
+                  </span>
                 </label>
                 <label class="chip">
                   <input name="algorithm" type="checkbox" value="insertionbin" checked />
-                  <span title="Complexidade de tempo: O(n) no melhor caso; O(n²) no caso médio e no pior caso (reduz comparações para O(n log n), mas mantém O(n²) movimentações).">Insertion (busca binária)</span>
+                  <span title="Melhor: O(n) | Médio: O(n²) | Pior: O(n²) — comparações O(n log n), trocas O(n²)">
+                    Insertion (busca binária) <small style="opacity: 0.65; font-weight: 500;">O(n²)</small>
+                  </span>
                 </label>
                 <label class="chip">
                   <input name="algorithm" type="checkbox" value="selection" checked />
-                  <span title="Complexidade de tempo: O(n²) no melhor caso, no caso médio e no pior caso.">Selection</span>
+                  <span title="Melhor: O(n²) | Médio: O(n²) | Pior: O(n²)">
+                    Selection <small style="opacity: 0.65; font-weight: 500;">O(n²)</small>
+                  </span>
                 </label>
                 <label class="chip">
                   <input name="algorithm" type="checkbox" value="shell" checked />
-                  <span title="Complexidade de tempo: O(n log n) no melhor caso; O(n²) no pior caso, com intervalos divididos por 2.">Shell</span>
+                  <span title="Melhor: O(n log n) | Médio: O(n log² n) | Pior: O(n²)">
+                    Shell <small style="opacity: 0.65; font-weight: 500;">O(n log² n)</small>
+                  </span>
                 </label>
                 <label class="chip">
                   <input name="algorithm" type="checkbox" value="heap" checked />
-                  <span title="Complexidade de tempo: O(n log n) no caso médio e no pior caso.">Heap</span>
+                  <span title="Melhor: O(n log n) | Médio: O(n log n) | Pior: O(n log n)">
+                    Heap <small style="opacity: 0.65; font-weight: 500;">O(n log n)</small>
+                  </span>
                 </label>
                 <label class="chip">
                   <input name="algorithm" type="checkbox" value="quick" checked />
-                  <span title="Complexidade de tempo: O(n log n) no melhor caso e no caso médio; O(n²) no pior caso.">Quick</span>
+                  <span title="Melhor: O(n log n) | Médio: O(n log n) | Pior: O(n²)">
+                    Quick <small style="opacity: 0.65; font-weight: 500;">O(n log n)*</small>
+                  </span>
                 </label>
                 <label class="chip">
                   <input name="algorithm" type="checkbox" value="quickrand" checked />
-                  <span title="Complexidade de tempo: O(n log n) no melhor caso e no caso médio; O(n²) no pior caso (evita degradação em vetores já ordenados).">Quick (pivô aleatório)</span>
+                  <span title="Melhor: O(n log n) | Médio: O(n log n) | Pior: O(n²)">
+                    Quick (pivô aleatório) <small style="opacity: 0.65; font-weight: 500;">O(n log n)*</small>
+                  </span>
                 </label>
                 <label class="chip">
                   <input name="algorithm" type="checkbox" value="merge" checked />
-                  <span title="Complexidade de tempo: O(n log n) no melhor caso, no caso médio e no pior caso.">Merge</span>
+                  <span title="Melhor: O(n log n) | Médio: O(n log n) | Pior: O(n log n)">
+                    Merge <small style="opacity: 0.65; font-weight: 500;">O(n log n)</small>
+                  </span>
                 </label>
               </div>
+              <p class="hint" style="margin-top: 6px;">* Caso médio; pior caso O(n²).</p>
             </div>
 
             <div class="group">
@@ -181,6 +200,90 @@
             </div>
             <div class="chart-md">
               <canvas id="bar-chart"></canvas>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Ordens de complexidade (Notação Big O)</h2>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Algoritmo</th>
+                    <th>Melhor caso</th>
+                    <th>Caso médio</th>
+                    <th>Pior caso</th>
+                    <th>Memória auxiliar</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Bubble Sort</td>
+                    <td>O(n)</td>
+                    <td>O(n²)</td>
+                    <td>O(n²)</td>
+                    <td>O(1)</td>
+                  </tr>
+                  <tr>
+                    <td>Insertion Sort</td>
+                    <td>O(n)</td>
+                    <td>O(n²)</td>
+                    <td>O(n²)</td>
+                    <td>O(1)</td>
+                  </tr>
+                  <tr>
+                    <td>Insertion Sort (busca binária)</td>
+                    <td>O(n)</td>
+                    <td>O(n²)</td>
+                    <td>O(n²)</td>
+                    <td>O(1)</td>
+                  </tr>
+                  <tr>
+                    <td>Selection Sort</td>
+                    <td>O(n²)</td>
+                    <td>O(n²)</td>
+                    <td>O(n²)</td>
+                    <td>O(1)</td>
+                  </tr>
+                  <tr>
+                    <td>Shell Sort</td>
+                    <td>O(n log n)</td>
+                    <td>O(n log² n)</td>
+                    <td>O(n²)</td>
+                    <td>O(1)</td>
+                  </tr>
+                  <tr>
+                    <td>Heap Sort</td>
+                    <td>O(n log n)</td>
+                    <td>O(n log n)</td>
+                    <td>O(n log n)</td>
+                    <td>O(1)</td>
+                  </tr>
+                  <tr>
+                    <td>Quick Sort (pivô fixo)</td>
+                    <td>O(n log n)</td>
+                    <td>O(n log n)</td>
+                    <td>O(n²)</td>
+                    <td>O(log n)</td>
+                  </tr>
+                  <tr>
+                    <td>Quick Sort (pivô aleatório)</td>
+                    <td>O(n log n)</td>
+                    <td>O(n log n)</td>
+                    <td>O(n²)</td>
+                    <td>O(log n)</td>
+                  </tr>
+                  <tr>
+                    <td>Merge Sort</td>
+                    <td>O(n log n)</td>
+                    <td>O(n log n)</td>
+                    <td>O(n log n)</td>
+                    <td>O(n)</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </div>
 
