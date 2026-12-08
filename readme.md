@@ -32,7 +32,7 @@ O projeto combina um **backend em C** (servidor HTTP próprio com sockets e medi
 
 ## Branches do Repositório
 
-- **`master` (Linux):** Versão principal utilizando sockets POSIX (`<sys/socket.h>`, `<arpa/inet.h>`, `<unistd.h>`).
+- **`master` (Linux e Windows):** Versão principal utilizando sockets POSIX no Linux e Winsock no Windows.
 - **`windows` (Windows):** Versão adaptada para compilação e execução em ambiente Windows (Winsock).
 
 ---
@@ -66,13 +66,12 @@ O projeto combina um **backend em C** (servidor HTTP próprio com sockets e medi
 
 ---
 
-### Windows (branch `windows`)
+### Windows (branch `master`)
 
-1. **Clone o repositório, entre na pasta e mude para a branch `windows`:**
+1. **Clone o repositório e entre na pasta do projeto:**
    ```bash
    git clone https://github.com/this-eloy/BetterSort.git
    cd BetterSort
-   git checkout windows
    ```
 
 2. **Compile o servidor com o GCC (MinGW) linkando a biblioteca Winsock (`-lws2_32`):**
@@ -82,7 +81,7 @@ O projeto combina um **backend em C** (servidor HTTP próprio com sockets e medi
 
 3. **Inicie o servidor local:**
    ```bash
-   servidor.exe
+   .\servidor.exe
    ```
 
 4. **Acesse a aplicação no navegador:**
