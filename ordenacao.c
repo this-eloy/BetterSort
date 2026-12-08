@@ -74,8 +74,8 @@ void insertion_binario_sort(Ordenacao *dados, int tamanho) {
             }
         }
         
-        if (esq != 1){
-            for (j = i; i < esq; j--){
+        if (esq != i){
+            for (j = i; j > esq; j--){
                 dados->vetor[j] = dados->vetor[j - 1];
                 dados->metricas.movimentacoes++;
             }
@@ -205,7 +205,7 @@ static uint32_t estado_aleatorio = 2463534242u;
 
 static uint32_t proximo_aleatorio(void) {
     estado_aleatorio ^= estado_aleatorio << 13;
-    estado_aleatorio ^= estado_aleatorio << 17;
+    estado_aleatorio ^= estado_aleatorio >> 17;
     estado_aleatorio ^= estado_aleatorio << 5;
     return estado_aleatorio;
 }

@@ -25,7 +25,7 @@ O projeto combina um **backend em C** (servidor HTTP próprio com sockets e medi
   - Quick Sort (partição de Lomuto com pivô no último elemento)
   - Quick Sort (com pivô aleatório)
   - Merge Sort (com vetor auxiliar único)
-- **Cenários de entrada:** Aleatório (com semente configurável), Crescente, Decrescente, Quase ordenado (~5% fora do lugar) e leitura a partir de arquivos `.txt`.
+- **Cenários de entrada:** Aleatório (com semente configurável), Crescente, Decrescente e Quase ordenado (~5% fora do lugar).
 - **Métricas coletadas:** Tempo de execução em milissegundos (mediana de 5 amostras), número de comparações e número de movimentações/trocas, além de corte automático para algoritmos $O(n^2)$ acima de $n = 16.000$.
 
 ---
